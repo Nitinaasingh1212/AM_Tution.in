@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Students - AM Tuition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f43f5e;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--dark);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav {
+            flex-grow: 1;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--gradient);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            opacity: 0.1;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 30px 0;
+            background: white;
+        }
+
+        .search-container {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-header h2 {
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+
+        .filter-toggle {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            gap: 8px;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .search-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .filters {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .filter-group {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+
+        .filter-group h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-group h3 i {
+            color: var(--primary);
+        }
+
+        .filter-options {
+            list-style: none;
+        }
+
+        .filter-options li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-options input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .filter-options label {
+            cursor: pointer;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-options label:hover {
+            color: var(--primary);
+        }
+
+        .price-range {
+            width: 100%;
+            margin: 10px 0;
+            accent-color: var(--primary);
+        }
+
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .search-results {
+            flex-grow: 1;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .results-count {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .sort-by {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-by select {
+            padding: 8px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            background: white;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .student-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--light-gray);
+        }
+
+        .student-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-header {
+            padding: 15px;
+            text-align: center;
+            background: var(--gradient);
+            color: white;
+            position: relative;
+        }
+
+        .student-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .student-body {
+            padding: 15px;
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .student-level {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .student-details {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .student-details li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .student-details li:last-child {
+            border-bottom: none;
+        }
+
+        .student-details i {
+            color: var(--primary);
+            width: 18px;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: white;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        .pagination-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .pagination-btn:hover:not(.active) {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-column p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .search-content {
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+                display: none;
+            }
+
+            .filters.active {
+                display: block;
+            }
+
+            .filter-toggle {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 10px 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 0;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .student-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .page-header p {
+                font-size: 0.9rem;
+            }
+
+            .search-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .student-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .pagination-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span> AM TUTORING SERVICE </span>
+                </div>
+                <button class="navbar-toggle" id="navbarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="Index.html">Home</a></li>
+                        <li><a href="find Teacher.html">Find Teachers</a></li>
+                        <li><a href="Finding student.html" class="active">Find Students</a></li>
+                        <li><a href="How it work.html">How It Works</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="Log.html" class="btn btn-outline">Login</a>
+                    <a href="Sign1.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find Students for Tutoring</h1>
+            <p>Connect with students seeking your expertise. Filter by subject, level, and location to find the perfect
+                match for your tutoring services.</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-header">
+                    <h2>Find Students</h2>
+                    <button class="filter-toggle" id="filterToggle">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                </div>
+
+                <div class="search-content">
+                    <div class="filters" id="filters">
+                        <div class="filter-group">
+                            <h3><i class="fas fa-book"></i> Subjects Needed</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="math" checked>
+                                    <label for="math">Mathematics</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="science">
+                                    <label for="science">Science</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="english">
+                                    <label for="english">English</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="programming">
+                                    <label for="programming">Programming</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="languages">
+                                    <label for="languages">Foreign Languages</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-graduation-cap"></i> Education Level</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="elementary" checked>
+                                    <label for="elementary">Elementary School</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="middle">
+                                    <label for="middle">Middle School</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="high">
+                                    <label for="high">High School</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="college">
+                                    <label for="college">College/University</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="adult">
+                                    <label for="adult">Adult Learning</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="online" checked>
+                                    <label for="online">Online</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="in-person">
+                                    <label for="in-person">In-Person</label>
+                                </li>
+                            </ul>
+                            <div class="form-group">
+                                <input type="text" id="location-input" placeholder="Enter city or area"
+                                    style="width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; margin-top: 8px; font-size: 0.9rem;">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-clock"></i> Availability</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="weekdays">
+                                    <label for="weekdays">Weekdays</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="weekends" checked>
+                                    <label for="weekends">Weekends</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="mornings">
+                                    <label for="mornings">Mornings</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="evenings" checked>
+                                    <label for="evenings">Evenings</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-dollar-sign"></i> Budget Range</h3>
+                            <input type="range" min="0" max="100" value="50" class="price-range" id="priceRange">
+                            <div class="price-values">
+                                <span>$0</span>
+                                <span>$100+</span>
+                            </div>
+                            <p style="margin-top: 8px; font-weight: 500; font-size: 0.9rem;">Selected: <span
+                                    id="priceValue">$50</span>/hr
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="search-results">
+                        <div class="results-header">
+                            <p class="results-count">Showing 6 of 18 students</p>
+                            <div class="sort-by">
+                                <label for="sort">Sort by: </label>
+                                <select id="sort">
+                                    <option value="newest">Newest First</option>
+                                    <option value="budget">Budget: High to Low</option>
+                                    <option value="budget-low">Budget: Low to High</option>
+                                    <option value="location">Nearest First</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="student-cards">
+                            <!-- Student Card 1 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">Emily Chen</h3>
+                                    <p class="student-level">High School Student</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>Mathematics,
+                                                    Physics</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>San Francisco,
+                                                    CA</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times:
+                                                <strong>Weekends</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$35-$45/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>Ongoing
+                                                    tutoring</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Struggling with
+                                        advanced algebra
+                                        and physics concepts. Prefers a patient tutor with experience teaching high
+                                        school students.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 2 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">James Wilson</h3>
+                                    <p class="student-level">College Student</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>Computer
+                                                    Programming</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>Online
+                                                    Only</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times: <strong>Weekday
+                                                    evenings</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$40-$50/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>8-week
+                                                    program</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Computer
+                                        science major needing help
+                                        with advanced Python and algorithms. Looking for an experienced tutor with
+                                        industry knowledge.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 3 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">Sophia Rodriguez</h3>
+                                    <p class="student-level">Middle School Student</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>English,
+                                                    Spanish</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>Miami,
+                                                    FL</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times:
+                                                <strong>Afternoons</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$25-$35/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>Long-term
+                                                    support</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Needs help with
+                                        reading
+                                        comprehension and writing skills. Also looking for Spanish conversation
+                                        practice. Prefers female tutors.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 4 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">Michael Thompson</h3>
+                                    <p class="student-level">Adult Learner</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>Business
+                                                    English</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>New York,
+                                                    NY</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times: <strong>Weekday
+                                                    mornings</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$50+/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>12-week
+                                                    intensive</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Professional
+                                        looking to improve
+                                        business communication and presentation skills in English. Prefers tutors with
+                                        business background.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 5 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">Olivia Parker</h3>
+                                    <p class="student-level">Elementary School</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>Reading,
+                                                    Math</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>Chicago,
+                                                    IL</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times: <strong>Weekday
+                                                    afternoons</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$20-$30/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>Ongoing
+                                                    support</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Second grader
+                                        needing patient tutor
+                                        for reading fluency and basic math skills. Prefers tutors experienced with young
+                                        children.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Card 6 -->
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                        alt="Student" class="student-img">
+                                    <h3 class="student-name">Daniel Kim</h3>
+                                    <p class="student-level">University Student</p>
+                                </div>
+                                <div class="student-body">
+                                    <ul class="student-details">
+                                        <li><i class="fas fa-book"></i> <span>Needs help with: <strong>Calculus,
+                                                    Statistics</strong></span></li>
+                                        <li><i class="fas fa-map-marker-alt"></i> <span>Location: <strong>Online or
+                                                    Boston, MA</strong></span></li>
+                                        <li><i class="fas fa-clock"></i> <span>Preferred times:
+                                                <strong>Flexible</strong></span></li>
+                                        <li><i class="fas fa-dollar-sign"></i> <span>Budget:
+                                                <strong>$35-$45/hour</strong></span></li>
+                                        <li><i class="fas fa-calendar"></i> <span>Looking for: <strong>Exam
+                                                    preparation</strong></span></li>
+                                    </ul>
+                                    <p style="color: var(--gray); margin-top: 10px; font-size: 0.85rem;">Economics major
+                                        needing help with
+                                        advanced calculus and statistics for upcoming finals. Prefers tutors with strong
+                                        math background.</p>
+                                    <div class="student-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">Contact Student</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Save Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <a href="#" class="pagination-btn active">1</a>
+                            <a href="#" class="pagination-btn">2</a>
+                            <a href="#" class="pagination-btn">3</a>
+                            <a href="#" class="pagination-btn">Next</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>AM Tuition</h3>
+                    <p>Connecting qualified teachers with eager students since 2023. Our mission is to make education
+                        accessible to everyone.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Index.html">Home</a></li>
+                        <li><a href="find Teacher.html">Find Teachers</a></li>
+                        <li><a href="Finding student.html">Find Students</a></li>
+                        <li><a href="contct.html">Become a Tutor</a></li>
+                        <li><a href="How it work.html">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Teaching Resources</a></li>
+                        <li><a href="#">Learning Materials</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Incubation cell, 1st floor, BBD University, Lucknow.
+                        </li>
+                        <li><i class="fas fa-phone"></i> +91 84230 84682</li>
+                        <li><i class="fas fa-envelope"></i> am.tutoringservices365@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AM Tuition. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Price range slider
+            const priceRange = document.getElementById('priceRange');
+            const priceValue = document.getElementById('priceValue');
+
+            priceRange.addEventListener('input', function () {
+                priceValue.textContent = '$' + this.value;
+            });
+
+            // Filter toggle for mobile
+            const filterToggle = document.getElementById('filterToggle');
+            const filters = document.getElementById('filters');
+
+            filterToggle.addEventListener('click', function () {
+                filters.classList.toggle('active');
+            });
+
+            // Navbar toggle for mobile
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbar = document.getElementById('navbar');
+
+            navbarToggle.addEventListener('click', function () {
+                navbar.classList.toggle('active');
+            });
+
+            // Student card interaction
+            const studentCards = document.querySelectorAll('.student-card');
+
+            studentCards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    if (!e.target.closest('.student-actions')) {
+                        this.querySelector('.btn-primary').click();
+                    }
+                });
+            });
+
+            // Sort functionality
+            const sortSelect = document.getElementById('sort');
+
+            sortSelect.addEventListener('change', function () {
+                // In a real application, this would reload the results
+                console.log('Sorting by:', this.value);
+            });
+
+            // Filter functionality
+            const filterCheckboxes = document.querySelectorAll('.filter-options input');
+
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    // In a real application, this would reload the results
+                    console.log('Filter changed:', this.id, this.checked);
+                });
+            });
+
+            // Animation for cards on scroll
+            const animateOnScroll = function () {
+                const elements = document.querySelectorAll('.student-card');
+
+                elements.forEach((element, index) => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+
+                    if (elementPosition < screenPosition) {
+                        setTimeout(() => {
+                            element.style.opacity = 1;
+                            element.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            };
+
+            // Set initial state for animation
+            const animatedElements = document.querySelectorAll('.student-card');
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'all 0.5s ease';
+            });
+
+            window.addEventListener('scroll', animateOnScroll);
+            // Trigger once on load
+            animateOnScroll();
+        });
+    </script>
+</body>
+
+</html>

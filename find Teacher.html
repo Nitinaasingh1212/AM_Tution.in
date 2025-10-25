@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Teacher - AM Tuition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #ff9e00;
+            --info: #7209b7;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav {
+            flex-grow: 1;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(67, 97, 238, 0.9), rgba(58, 12, 163, 0.9)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 30px 0;
+            background: white;
+        }
+
+        .search-container {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-header h2 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .filter-toggle {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .search-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .filters {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .filter-group {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-group h3 i {
+            color: var(--accent);
+        }
+
+        .filter-options {
+            list-style: none;
+        }
+
+        .filter-options li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-options input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .filter-options label {
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .price-range {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+
+        .search-results {
+            flex-grow: 1;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .results-count {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .sort-by select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .teacher-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .teacher-header {
+            padding: 15px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            position: relative;
+        }
+
+        .teacher-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .teacher-body {
+            padding: 15px;
+        }
+
+        .teacher-name {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .teacher-subject {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .teacher-details {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .teacher-details li {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+        }
+
+        .teacher-details li:last-child {
+            border-bottom: none;
+        }
+
+        .rating {
+            color: gold;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .teacher-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .pagination-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pagination-btn:hover:not(.active) {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #333;
+            color: white;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .search-content {
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+                display: none;
+            }
+
+            .filters.active {
+                display: block;
+            }
+
+            .filter-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 10px 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 0;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .teacher-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .page-header p {
+                font-size: 0.9rem;
+            }
+
+            .search-header h2 {
+                font-size: 1rem;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .teacher-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .pagination-btn {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span> AM TUTORING SERVICE </span>
+                </div>
+                <button class="navbar-toggle" id="navbarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="Index.html">Home</a></li>
+                        <li><a href="find Teacher.html" class="active">Find Teachers</a></li>
+                        <li><a href="Sign1.html">Become a Tutor</a></li>
+                        <li><a href="contct.html">Resources</a></li>
+                        <li><a href="How it work.html">About Us</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="Log.html" class="btn btn-outline">Login</a>
+                    <a href="Sign1.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find the Perfect Teacher</h1>
+            <p>Browse through our verified tutors, filter by your preferences, and connect with the ideal educator for
+                your learning journey.</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-header">
+                    <h2>Find Your Teacher</h2>
+                    <button class="filter-toggle" id="filterToggle">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                </div>
+
+                <div class="search-content">
+                    <div class="filters" id="filters">
+                        <div class="filter-group">
+                            <h3><i class="fas fa-book"></i> Subjects</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="math" checked>
+                                    <label for="math">Mathematics</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="science">
+                                    <label for="science">Science</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="english">
+                                    <label for="english">English</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="programming">
+                                    <label for="programming">Programming</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="languages">
+                                    <label for="languages">Foreign Languages</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="online" checked>
+                                    <label for="online">Online</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="in-person">
+                                    <label for="in-person">In-Person</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-clock"></i> Availability</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="weekdays">
+                                    <label for="weekdays">Weekdays</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="weekends" checked>
+                                    <label for="weekends">Weekends</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="mornings">
+                                    <label for="mornings">Mornings</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="evenings" checked>
+                                    <label for="evenings">Evenings</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-dollar-sign"></i> Hourly Rate</h3>
+                            <input type="range" min="0" max="100" value="50" class="price-range" id="priceRange">
+                            <div class="price-values">
+                                <span>$0</span>
+                                <span>$100+</span>
+                            </div>
+                            <p>Max rate: <span id="priceValue">$50</span></p>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3><i class="fas fa-star"></i> Rating</h3>
+                            <ul class="filter-options">
+                                <li>
+                                    <input type="checkbox" id="rating5" checked>
+                                    <label for="rating5">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="rating4" checked>
+                                    <label for="rating4">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span> & Up
+                                    </label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" id="rating3">
+                                    <label for="rating3">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span> & Up
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="search-results">
+                        <div class="results-header">
+                            <p class="results-count">Showing 8 of 24 teachers</p>
+                            <div class="sort-by">
+                                <label for="sort">Sort by: </label>
+                                <select id="sort">
+                                    <option value="rating">Highest Rated</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="experience">Most Experienced</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="teacher-cards">
+                            <!-- Teacher Card 1 -->
+                            <div class="teacher-card">
+                                <div class="teacher-header">
+                                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Teacher"
+                                        class="teacher-img">
+                                    <h3 class="teacher-name">Sarah Johnson</h3>
+                                    <p class="teacher-subject">Mathematics & Physics</p>
+                                </div>
+                                <div class="teacher-body">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>4.5 (32 reviews)</span>
+                                    </div>
+                                    <ul class="teacher-details">
+                                        <li><i class="fas fa-briefcase"></i> 5 years experience</li>
+                                        <li><i class="fas fa-map-marker-alt"></i> New York, NY</li>
+                                        <li><i class="fas fa-clock"></i> Available Weekdays</li>
+                                        <li><i class="fas fa-dollar-sign"></i> $40/hour</li>
+                                    </ul>
+                                    <p>Specialized in Algebra, Calculus, and Physics for high school and college
+                                        students.</p>
+                                    <div class="teacher-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">View Profile</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Message</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher Card 2 -->
+                            <div class="teacher-card">
+                                <div class="teacher-header">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Teacher"
+                                        class="teacher-img">
+                                    <h3 class="teacher-name">David Wilson</h3>
+                                    <p class="teacher-subject">Science & Chemistry</p>
+                                </div>
+                                <div class="teacher-body">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0 (18 reviews)</span>
+                                    </div>
+                                    <ul class="teacher-details">
+                                        <li><i class="fas fa-briefcase"></i> 7 years experience</li>
+                                        <li><i class="fas fa-map-marker-alt"></i> Boston, MA</li>
+                                        <li><i class="fas fa-clock"></i> Available Weekends</li>
+                                        <li><i class="fas fa-dollar-sign"></i> $45/hour</li>
+                                    </ul>
+                                    <p>Chemistry expert with PhD in Organic Chemistry. Teaches all levels from middle
+                                        school to university.</p>
+                                    <div class="teacher-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">View Profile</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Message</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher Card 3 -->
+                            <div class="teacher-card">
+                                <div class="teacher-header">
+                                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Teacher"
+                                        class="teacher-img">
+                                    <h3 class="teacher-name">Priya Sharma</h3>
+                                    <p class="teacher-subject">English & Spanish</p>
+                                </div>
+                                <div class="teacher-body">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>4.0 (27 reviews)</span>
+                                    </div>
+                                    <ul class="teacher-details">
+                                        <li><i class="fas fa-briefcase"></i> 4 years experience</li>
+                                        <li><i class="fas fa-map-marker-alt"></i> Chicago, IL</li>
+                                        <li><i class="fas fa-clock"></i> Available Evenings</li>
+                                        <li><i class="fas fa-dollar-sign"></i> $35/hour</li>
+                                    </ul>
+                                    <p>Certified language instructor with fluency in 4 languages. Specializes in ESL and
+                                        test preparation.</p>
+                                    <div class="teacher-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">View Profile</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Message</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher Card 4 -->
+                            <div class="teacher-card">
+                                <div class="teacher-header">
+                                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Teacher"
+                                        class="teacher-img">
+                                    <h3 class="teacher-name">Michael Chen</h3>
+                                    <p class="teacher-subject">Programming & Computer Science</p>
+                                </div>
+                                <div class="teacher-body">
+                                    <div class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9 (41 reviews)</span>
+                                    </div>
+                                    <ul class="teacher-details">
+                                        <li><i class="fas fa-briefcase"></i> 8 years experience</li>
+                                        <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
+                                        <li><i class="fas fa-clock"></i> Flexible Availability</li>
+                                        <li><i class="fas fa-dollar-sign"></i> $60/hour</li>
+                                    </ul>
+                                    <p>Software engineer with experience at top tech companies. Teaches Python,
+                                        JavaScript, and web development.</p>
+                                    <div class="teacher-actions">
+                                        <a href="#" class="btn btn-primary btn-sm">View Profile</a>
+                                        <a href="#" class="btn btn-outline btn-sm">Message</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <a href="#" class="pagination-btn active">1</a>
+                            <a href="#" class="pagination-btn">2</a>
+                            <a href="#" class="pagination-btn">3</a>
+                            <a href="#" class="pagination-btn">Next</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>AM Tuition</h3>
+                    <p>Connecting qualified teachers with eager students since 2023. Our mission is to make education
+                        accessible to everyone.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Index.html">Home</a></li>
+                        <li><a href="find Teacher.html">Find Teachers</a></li>
+                        <li><a href="contct.html">Become a Tutor</a></li>
+                        <li><a href="How it work.html">Resources</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Teaching Resources</a></li>
+                        <li><a href="#">Learning Materials</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Incubation cell, 1st floor, BBD University, Lucknow.
+                        </li>
+                        <li><i class="fas fa-phone"></i> +91 84230 84682</li>
+                        <li><i class="fas fa-envelope"></i> am.tutoringservices365@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AM Tuition. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Price range slider
+            const priceRange = document.getElementById('priceRange');
+            const priceValue = document.getElementById('priceValue');
+
+            priceRange.addEventListener('input', function () {
+                priceValue.textContent = '$' + this.value;
+            });
+
+            // Filter toggle for mobile
+            const filterToggle = document.getElementById('filterToggle');
+            const filters = document.getElementById('filters');
+
+            filterToggle.addEventListener('click', function () {
+                filters.classList.toggle('active');
+            });
+
+            // Navbar toggle for mobile
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbar = document.getElementById('navbar');
+
+            navbarToggle.addEventListener('click', function () {
+                navbar.classList.toggle('active');
+            });
+
+            // Teacher card interaction
+            const teacherCards = document.querySelectorAll('.teacher-card');
+
+            teacherCards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    if (!e.target.closest('.teacher-actions')) {
+                        this.querySelector('.btn-primary').click();
+                    }
+                });
+            });
+
+            // Sort functionality
+            const sortSelect = document.getElementById('sort');
+
+            sortSelect.addEventListener('change', function () {
+                // In a real application, this would reload the results
+                console.log('Sorting by:', this.value);
+            });
+
+            // Filter functionality
+            const filterCheckboxes = document.querySelectorAll('.filter-options input');
+
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    // In a real application, this would reload the results
+                    console.log('Filter changed:', this.id, this.checked);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

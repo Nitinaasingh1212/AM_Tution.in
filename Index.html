@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Tuition - Modern Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f43f5e;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #f9fbfd;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: clamp(16px, 4vw, 18px);
+            color: #4b3ff6;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-size: clamp(14px, 3vw, 15px);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4b3ff6;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 10px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: clamp(14px, 3vw, 15px);
+            text-align: center;
+            touch-action: manipulation;
+            min-width: 100px;
+        }
+
+        .btn-login {
+            border: 2px solid #4b3ff6;
+            color: #4b3ff6;
+            background: transparent;
+        }
+
+        .btn-login:hover {
+            background: #4b3ff6;
+            color: white;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #6a5af9, #836bff);
+            color: white;
+            border: none;
+        }
+
+        .btn-signup:hover {
+            opacity: 0.9;
+        }
+
+        .hero {
+            padding: clamp(60px, 10vw, 100px) 0 clamp(40px, 8vw, 80px);
+            background: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 280px;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            transform: perspective(800px) rotateY(-10deg);
+            transition: transform 0.5s;
+        }
+
+        .hero-image img:hover {
+            transform: perspective(800px) rotateY(0);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .features {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .teachers {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: var(--light);
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .teacher-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .teacher-header {
+            padding: 30px 30px 20px;
+            text-align: center;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .teacher-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .teacher-body {
+            padding: 25px;
+        }
+
+        .teacher-name {
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .teacher-subject {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .teacher-details {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .teacher-details li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .teacher-details li:last-child {
+            border-bottom: none;
+        }
+
+        .rating {
+            color: #fbbf24;
+            margin: 10px 0;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .how-it-works {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 260px;
+            padding: 30px;
+            border-radius: 16px;
+            background: var(--light);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .step:hover {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .step:hover .step-number {
+            background: white;
+            color: var(--primary);
+        }
+
+        .step:hover h3,
+        .step:hover p {
+            color: white;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+
+        .step h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+            margin-bottom: 15px;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s;
+        }
+
+        .testimonials {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--light-gray);
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .testimonial-info h4 {
+            font-size: clamp(1.1rem, 3vw, 1.2rem);
+            color: var(--dark);
+        }
+
+        .testimonial-info p {
+            color: var(--gray);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 40px 20px;
+            background: var(--light);
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .contact-card h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .cta {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--primary);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-light:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: clamp(50px, 8vw, 80px) 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-text,
+            .hero-image {
+                flex: none;
+                width: 100%;
+            }
+
+            .hero p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-buttons,
+            .stats {
+                justify-content: center;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+                order: 3;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: #f9fbfd;
+                padding: 15px 20px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                align-items: stretch;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                width: 100%;
+                text-align: center;
+                font-size: 16px;
+                border-bottom: 1px solid var(--light-gray);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+                margin-top: 15px;
+            }
+
+            .auth-buttons .btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.8rem, 5vw, 2.8rem);
+            }
+
+            .section-title h2 {
+                font-size: clamp(1.8rem, 4.5vw, 2.3rem);
+            }
+
+            .features-grid,
+            .teachers-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: clamp(40px, 8vw, 60px) 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.5rem, 4.5vw, 2.3rem);
+            }
+
+            .btn {
+                padding: 12px 20px;
+                width: 100%;
+            }
+
+            .hero-buttons,
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container {
+                padding: 0 10px;
+            }
+
+            .nav-menu {
+                top: 60px;
+                padding: 10px 15px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+                padding: 10px 0;
+            }
+
+            .auth-buttons .btn {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .feature-card,
+            .teacher-card,
+            .testimonial-card,
+            .step {
+                padding: 20px;
+            }
+
+            .teacher-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .testimonial-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <img src="logoonly.png" alt="AM Logo" style="height:40px;">
+            <span>AM TUTORING SERVICES</span>
+        </div>
+        <button class="hamburger" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu">
+            <div class="nav-links" style="font-size: 20px;">
+                <a href="Index.html">Home</a>
+                <a href="https://forms.gle/XBUF762jgwro3Nsa6">Find Teachers</a>
+                <a href="Finding student.html">Find Students</a>
+                <a href="How it work.html">How It Works</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contct.html">Contact</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="Log.html" class="btn btn-login">Login</a>
+                <a href="Sign1.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Connect with the Perfect Tutor or Student</h1>
+                    <p>AM Tuition is the modern platform that brings together passionate educators and eager learners
+                        for transformative educational experiences.</p>
+                    <div class="hero-buttons">
+                        <a href="https://forms.gle/XBUF762jgwro3Nsa6" class="btn btn-login">Find a Tutor</a>
+                        <a href="contct.html" class="btn btn-signup">Become a Tutor</a>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-value">500+</span>
+                            <span class="stat-label">Verified Tutors</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">92%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">4.9/5</span>
+                            <span class="stat-label">Average Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                        alt="Students learning together">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose AM Tuition?</h2>
+                <p>We provide the best platform for students and tutors to connect and achieve educational success</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Verified Tutors</h3>
+                    <p>All our tutors are thoroughly vetted and verified to ensure quality education and safety.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Online & In-Person</h3>
+                    <p>Choose between online sessions or in-person tutoring based on your preference and location.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor student progress with our advanced tracking and reporting tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="teachers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Tutors</h2>
+                <p>Meet some of our top-rated educators ready to help you achieve your goals</p>
+            </div>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-header">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Teacher" class="teacher-img">
+                        <h3 class="teacher-name">Sarah Johnson</h3>
+                        <p class="teacher-subject">Mathematics & Physics</p>
+                    </div>
+                    <div class="teacher-body">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (32 reviews)</span>
+                        </div>
+                        <ul class="teacher-details">
+                            <li><i class="fas fa-briefcase"></i> 5 years experience</li>
+                            <li><i class="fas fa-map-marker-alt"></i> New York, NY</li>
+                            <li><i class="fas fa-clock"></i> Available Weekdays</li>
+                            <li><i class="fas fa-dollar-sign"></i> $40/hour</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" style="width: 100%">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="teacher-card">
+                    <div class="teacher-header">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Teacher" class="teacher-img">
+                        <h3 class="teacher-name">David Wilson</h3>
+                        <p class="teacher-subject">Science & Chemistry</p>
+                    </div>
+                    <div class="teacher-body">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (18 reviews)</span>
+                        </div>
+                        <ul class="teacher-details">
+                            <li><i class="fas fa-briefcase"></i> 7 years experience</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Boston, MA</li>
+                            <li><i class="fas fa-clock"></i> Available Weekends</li>
+                            <li><i class="fas fa-dollar-sign"></i> $45/hour</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" style="width: 100%">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="teacher-card">
+                    <div class="teacher-header">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Teacher" class="teacher-img">
+                        <h3 class="teacher-name">Priya Sharma</h3>
+                        <p class="teacher-subject">English & Spanish</p>
+                    </div>
+                    <div class="teacher-body">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0 (27 reviews)</span>
+                        </div>
+                        <ul class="teacher-details">
+                            <li><i class="fas fa-briefcase"></i> 4 years experience</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Chicago, IL</li>
+                            <li><i class="fas fa-clock"></i> Available Evenings</li>
+                            <li><i class="fas fa-dollar-sign"></i> $35/hour</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" style="width: 100%">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Getting started with AM Tuition is simple and straightforward</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create a Profile</h3>
+                    <p>Sign up as a student or tutor and create your personalized profile.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Find a Match</h3>
+                    <p>Use our search tools to find the perfect tutor or student based on your needs.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Start Learning</h3>
+                    <p>Connect and begin your educational journey with secure payment options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Users Say</h2>
+                <p>Hear from students and tutors who have found success with AM Tuition</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User"
+                                class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Jennifer L.</h4>
+                                <p>Parent</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-text">
+                            "AM Tuition helped us find the perfect math tutor for my daughter. Her grades have improved
+                            significantly in just two months!"
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="User"
+                                class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Robert K.</h4>
+                                <p>Math Tutor</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-text">
+                            "AM Tuition has connected me with serious students who are motivated to learn. It's been a
+                            game-changer for my tutoring business."
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User"
+                                class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Maria G.</h4>
+                                <p>Parent</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-text">
+                            "The search filters made it easy to find a Spanish teacher who fit our schedule and budget.
+                            My son is now fluent after just one year!"
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <h2>Contact Us</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Learning Journey?</h2>
+            <p>Join thousands of students and tutors who are already benefiting from AM Tuition</p>
+            <div class="cta-buttons">
+                <a href="find Teacher.html" class="btn btn-light">Find a Tutor</a>
+                <a href="How it work.html" class="btn btn-outline"
+                    style="background: transparent; color: white; border: 2px solid white;">Become a Tutor</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>AM Tuition</h3>
+                    <p>Connecting qualified teachers with eager students since 2023. Our mission is to make education
+                        accessible to everyone.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Index.html">Home</a></li>
+                        <li><a href="find Teacher.html">Find Teachers</a></li>
+                        <li><a href="Finding student.html">Find Students</a></li>
+                        <li><a href="How it work.html">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="contct.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Teaching Resources</a></li>
+                        <li><a href="#">Learning Materials</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Incubation cell, 1st floor, BBD University,
+                            Lucknow.</li>
+                        <li><i class="fas fa-phone"></i>+91 84230 84682</li>
+                        <li><i class="fas fa-envelope"></i> am.tutoringservices365@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 AM Tuition. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Hamburger menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                hamburger.querySelector('i').classList.toggle('fa-bars');
+                hamburger.querySelector('i').classList.toggle('fa-times');
+            });
+
+            // Close mobile menu when clicking a link
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    hamburger.querySelector('i').classList.add('fa-bars');
+                    hamburger.querySelector('i').classList.remove('fa-times');
+                });
+            });
+
+            // Animate elements on scroll
+            const animateOnScroll = function () {
+                const elements = document.querySelectorAll('.feature-card, .teacher-card, .step, .testimonial-card, .contact-card');
+
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // Set initial state for animation
+            const animatedElements = document.querySelectorAll('.feature-card, .teacher-card, .step, .testimonial-card, .contact-card');
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'all 0.8s ease';
+            });
+
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll();
+
+            // Interactive hover effects for buttons
+            const buttons = document.querySelectorAll('.btn, .btn-submit');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-3px)';
+                });
+
+                btn.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

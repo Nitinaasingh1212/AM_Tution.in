@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Chat Room</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 400px;
+            height: 600px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #6a1b9a;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .user-count {
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 15px;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 4px;
+        }
+
+        .message {
+            display: flex;
+            max-width: 80%;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+        }
+
+        .message.received {
+            align-self: flex-start;
+        }
+
+        .message-bubble {
+            padding: 10px 15px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .message.sent .message-bubble {
+            background-color: #6a1b9a;
+            color: #fff;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received .message-bubble {
+            background-color: #e5e5ea;
+            color: #000;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-user {
+            font-weight: bold;
+            font-size: 0.8em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .message p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .message-time {
+            display: block;
+            font-size: 0.7rem;
+            text-align: right;
+            margin-top: 5px;
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .message.sent .message-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input button {
+            background-color: #6a1b9a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            background-color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Event Live Chat</h2>
+        <span class="user-count">35 online</span>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+        <div class="message received">
+            <div class="message-bubble">
+                <span class="message-user">Bot</span>
+                <p>Welcome to the event chat! Please be respectful.</p>
+                <span class="message-time">10:00 AM</span>
+            </div>
+        </div>
+        <div class="message sent">
+            <div class="message-bubble">
+                <p>Hey everyone, this is awesome!</p>
+                <span class="message-time">10:01 AM</span>
+            </div>
+        </div>
+    </div>
+    <form class="chat-input" id="chat-form">
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatForm = document.getElementById('chat-form');
+        const messageInput = document.getElementById('message-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        // Function to get the current time in HH:MM format
+        const getCurrentTime = () => {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            return `${hours}:${minutes}`;
+        };
+
+        // Function to append a new message to the chat
+        const appendMessage = (message, type) => {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', type);
+
+            const bubble = document.createElement('div');
+            bubble.classList.add('message-bubble');
+
+            const messageText = document.createElement('p');
+            messageText.textContent = message;
+
+            const messageTime = document.createElement('span');
+            messageTime.classList.add('message-time');
+            messageTime.textContent = getCurrentTime();
+
+            bubble.appendChild(messageText);
+            bubble.appendChild(messageTime);
+            messageElement.appendChild(bubble);
+
+            chatMessages.appendChild(messageElement);
+
+            // Scroll to the bottom to show the new message
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        // Handle form submission
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = messageInput.value.trim();
+            if (message) {
+                // This is where you would send the message to a backend
+                // For this front-end only demo, we just append it locally.
+                appendMessage(message, 'sent');
+                messageInput.value = '';
+
+                // Simulate a bot reply after a short delay
+                setTimeout(() => {
+                    const botMessage = "Thanks for your message! This is a demo. We'll get back to you soon.";
+                    appendMessage(botMessage, 'received');
+                }, 1000);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
